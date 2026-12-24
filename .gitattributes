@@ -1,0 +1,6 @@
+* text=auto eol=lf
+fuzz/corpus/* -text
+tests/cli/cases/*/input.leases -text
+tests/cli/cases/*/expected.* -text
+fuzz/conf-corpus/* -text
+tests/cli/cases/*/input.conf -text

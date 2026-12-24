@@ -1,0 +1,21 @@
+
+Host pxe (line 5):
+  boot file    none
+  boot server  none
+
+Host pxe will be:
+
+      5          host pxe {
+      6                  hardware ethernet 02:00:00:4e:42:01;
+      7                  fixed-address 10.77.0.5;
+      8                  next-server 10.77.0.1;
+      9                  filename "bios/auto_install";
+     10          }
+
+
+Host pxe now netboots: boot file "bios/auto_install" from 10.77.0.1.
+The previous version is input.conf.DATE.bak.
+A client gets the change the next time it starts.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

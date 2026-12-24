@@ -1,0 +1,9 @@
+input.conf: one level is 8 spaces, as in most of the file.
+7 lines change:
+
+  lines 12-14: indented 16 spaces, now 8 spaces
+  lines 23-25: indented 32 spaces, now 16 spaces
+  line 26: indented 16 spaces, now 8 spaces
+
+Save the tidied input.conf? [y/N]: n
+Stopped: nothing was changed.

@@ -1,0 +1,2 @@
+dhcptool: give the boot server with -s: this machine has no address on the subnet of host pxe
+usage: dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]

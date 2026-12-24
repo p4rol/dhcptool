@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "input.leases"
+usage: dhcptool leases [-AEFHcs] [-f file]

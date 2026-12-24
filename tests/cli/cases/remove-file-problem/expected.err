@@ -1,0 +1,2 @@
+dhcptool: input.conf:29: host broken skipped: bad hardware "ethernet zz:zz"
+dhcptool: input.conf has problems: fix them before removing a host

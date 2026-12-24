@@ -1,0 +1,2 @@
+dhcptool: say what to export: hosts or netboot
+usage: dhcptool export [-f file] hosts | netboot

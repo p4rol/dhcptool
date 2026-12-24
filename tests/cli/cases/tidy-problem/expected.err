@@ -1,0 +1,2 @@
+dhcptool: input.conf:2: host a skipped: bad fixed-address "1.2.3.400"
+dhcptool: input.conf has problems: fix them before tidying it

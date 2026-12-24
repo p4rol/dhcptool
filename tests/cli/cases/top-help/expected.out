@@ -1,0 +1,29 @@
+usage: dhcptool add [-DLy] [-f file] [-i address] [-l file] [-m mac] [-n name]
+       dhcptool check [-L] [-f file] [-l file] [-T dir] [-t percent]
+       dhcptool export [-f file] hosts | netboot
+       dhcptool hosts [-bci] [-f file]
+       dhcptool leases [-AEFHcs] [-f file]
+       dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]
+       dhcptool remove [-Dy] [-f file] [-l file] [name | mac | address]
+       dhcptool subnets [-cL] [-f file] [-l file]
+       dhcptool tidy [-Dny] [-f file]
+       dhcptool -h | -V
+
+Add, list, remove and tidy the hosts of OpenBSD dhcpd(8), show its
+leases and subnets, and export its hosts for other tools.
+
+  add      add a host to /etc/dhcpd.conf, asking for its details
+  check    find mistakes in /etc/dhcpd.conf and conflicts with
+           the active leases
+  export   write the hosts in /etc/dhcpd.conf as hosts(5) lines,
+           or the hosts that netboot
+  hosts    list the hosts in /etc/dhcpd.conf
+  leases   list the leases in /var/db/dhcpd.leases
+  netboot  give a host in /etc/dhcpd.conf a boot file, or take
+           it away
+  remove   remove a host from /etc/dhcpd.conf
+  subnets  show how big each subnet is and how much of its
+           range is in use
+  tidy     indent /etc/dhcpd.conf evenly
+
+Run "dhcptool COMMAND -h" for the options of a command.

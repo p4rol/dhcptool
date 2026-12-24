@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "b"
+usage: dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]

@@ -1,0 +1,26 @@
+MAC address: 02:00:00:00:00:02
+Host name: laptop
+IP address [192.0.2.1]: 
+Name the client is told (option host-name; - for none) [laptop]: 
+  Nothing in the file gives NTP servers to this subnet.
+  An address, or a name such as pool.ntp.org, works.
+NTP servers (option ntp-servers; - for none) [none]: pool.ntp.org
+  dhcpd looks names up when it starts, and does not start
+  if it cannot.
+
+It goes in subnet 192.0.2.0/24 (line 1), at line 3:
+
+	host laptop {
+		hardware ethernet 02:00:00:00:00:02;
+		fixed-address 192.0.2.1;
+		option host-name "laptop";
+		option ntp-servers pool.ntp.org;
+	}
+
+Add it to input.conf? [y/N]: y
+
+Added host laptop (02:00:00:00:00:02) to input.conf.
+The previous version is input.conf.DATE.bak.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

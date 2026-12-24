@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "b"
+usage: dhcptool remove [-Dy] [-f file] [-l file] [name | mac | address]

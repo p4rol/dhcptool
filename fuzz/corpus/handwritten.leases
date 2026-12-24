@@ -1,0 +1,11 @@
+# hand-edited
+lease 10.1.0.1 {
+  ends 4 2099/01/01 00:00:00;
+  starts 4 2026/01/01 00:00:00;
+  hardware ipsec-tunnel 1:2:3;
+  uid "text uid";
+  hostname bare.example;
+  timestamp 0 1970/01/04 00:00:00 UTC;
+  class "x";
+  dynamic-bootp;
+}

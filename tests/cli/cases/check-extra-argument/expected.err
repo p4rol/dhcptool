@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "input.conf"
+usage: dhcptool check [-L] [-f file] [-l file] [-T dir] [-t percent]

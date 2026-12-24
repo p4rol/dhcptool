@@ -1,0 +1,31 @@
+lease 10.0.0.10 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:1a:2b:3c:4d:10;
+	uid 01:00:1a:2b:3c:4d:10;
+	client-hostname "printer";
+}
+lease 10.0.0.2 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:1a:2b:3c:4d:02;
+}
+lease 10.0.0.3 {
+	starts 6 2000/01/01 00:00:00 UTC;
+	ends 0 2000/01/02 00:00:00 UTC;
+	hardware ethernet 00:1a:2b:3c:4d:03;
+	client-hostname "old-phone";
+}
+lease 10.0.0.2 {
+	starts 4 2026/01/01 12:00:00 UTC;
+	ends 5 2099/01/02 00:00:00 UTC;
+	hardware ethernet 00:1a:2b:3c:4d:02;
+	uid 01:00:1a:2b:3c:4d:02;
+	client-hostname "laptop";
+}
+lease 10.0.0.4 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:1a:2b:3c:4d:04;
+	abandoned;
+}

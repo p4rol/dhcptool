@@ -1,0 +1,10 @@
+dhcptool: input.conf:1: host bad1 skipped: bad hardware "ethernet zz:zz"
+dhcptool: input.conf:2: host bad2 skipped: bad fixed-address "10.0.0.300"
+dhcptool: input.conf:4: host bad3 skipped: no ";" after "fixed-address 10.0.0.3"
+dhcptool: input.conf:8: host twice: hardware given twice, the last one counts
+dhcptool: input.conf:10: host twice: fixed-address given twice, the last one counts
+dhcptool: input.conf:12: host nested skipped: a block inside it, "group {"
+dhcptool: input.conf:13: "host" has no block in "{ }"
+dhcptool: input.conf:14: "}" without a "{"
+dhcptool: input.conf:15: bad host declaration "host a..b {"
+dhcptool: input.conf:16: no closing '"' for the string that starts here

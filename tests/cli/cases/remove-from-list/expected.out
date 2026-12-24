@@ -1,0 +1,32 @@
+Hosts:
+
+    1  laptop               192.168.10.12    00:11:22:33:44:03
+    2  laptop-guest         192.168.11.12    00:11:22:33:44:03
+    3  pi                   192.168.10.2     00:00:5e:00:53:06
+    4  printer              192.168.10.11    00:11:22:33:44:02
+
+Which host (number, name, MAC or address): 99
+  Not accepted: there is no host number 99: the list goes from 1 to 4.
+Which host (number, name, MAC or address): scanner
+  Not accepted: no host has the name, MAC or address "scanner".
+Which host (number, name, MAC or address): 1
+
+Host laptop is lines 17-21 of input.conf,
+with the comment above it:
+
+     17          # The laptop has an address on each network.
+     18          host laptop {
+     19                  hardware ethernet 00:11:22:33:44:03;
+     20                  fixed-address 192.168.10.12;
+     21          }
+
+Remove it from input.conf? [y/N]: y
+
+Removed host laptop from input.conf.
+The previous version is input.conf.DATE.bak.
+
+A client using 192.168.10.12 keeps it until its lease runs out or it
+reconnects; then dhcpd gives it an address from the dynamic range.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

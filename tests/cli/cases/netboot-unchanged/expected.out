@@ -1,0 +1,6 @@
+
+Host booted (line 11):
+  boot file    "bios/auto_install" (line 15)
+  boot server  10.77.0.1 (line 14)
+
+Host booted already has this boot file and boot server: nothing was changed.

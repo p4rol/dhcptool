@@ -1,0 +1,2 @@
+dhcptool: input.conf:10: bad "option host-name srv": dhcpd wants a quoted name or hex bytes
+dhcptool: input.conf has problems: nothing was exported

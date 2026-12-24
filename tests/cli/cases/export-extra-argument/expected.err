@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "more"
+usage: dhcptool export [-f file] hosts | netboot

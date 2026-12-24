@@ -1,0 +1,5 @@
+
+Host grouped (line 20):
+  boot file    "uefi/auto_install" (line 19, outside the host block)
+  boot server  none
+

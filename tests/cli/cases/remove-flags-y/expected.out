@@ -1,0 +1,17 @@
+
+Host laptop-guest is lines 24-27 of input.conf:
+
+     24          host laptop-guest {
+     25                  hardware ethernet 00:11:22:33:44:03;
+     26                  fixed-address 192.168.11.12;
+     27          }
+
+
+Removed host laptop-guest from input.conf.
+The previous version is input.conf.DATE.bak.
+
+A client using 192.168.11.12 keeps it until its lease runs out or it
+reconnects; then dhcpd gives it an address from the dynamic range.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

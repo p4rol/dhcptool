@@ -1,0 +1,16 @@
+usage: dhcptool add [-DLy] [-f file] [-i address] [-l file] [-m mac] [-n name]
+
+Add a host to an OpenBSD dhcpd.conf(5) file, asking for what is
+not given, then offer to restart dhcpd.
+
+  -D          do not test the new file with dhcpd -n
+  -L          choose the host from the active leases
+  -y          take the default answers, and add it without
+              asking first
+  -f file     change file instead of /etc/dhcpd.conf
+  -i address  its fixed address
+  -l file     read leases from file instead of
+              /var/db/dhcpd.leases
+  -m mac      its MAC address
+  -n name     its host name
+  -h          show this help

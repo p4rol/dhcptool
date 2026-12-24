@@ -1,0 +1,1 @@
+netboot -D -y -f input.conf pxe off

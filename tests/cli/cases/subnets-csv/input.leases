@@ -1,0 +1,30 @@
+lease 192.168.10.150 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 10.0.0.10 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 10.0.0.11 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 10.0.0.12 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 10.0.1.10 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 192.168.10.151 {
+	starts 4 1999/01/01 00:00:00 UTC;
+	ends 4 2000/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:02;
+}

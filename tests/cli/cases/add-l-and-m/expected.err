@@ -1,0 +1,2 @@
+dhcptool: -L and -m cannot be combined
+usage: dhcptool add [-DLy] [-f file] [-i address] [-l file] [-m mac] [-n name]

@@ -1,0 +1,23 @@
+
+Host printer is lines 11-16 of input.conf,
+with the comment above it:
+
+     11          # The printer in the office.
+     12          host printer {
+     13                  hardware ethernet 00:11:22:33:44:02;
+     14                  fixed-address 192.168.10.11;
+     15          }
+     16  
+
+It also has a dynamic lease on 192.168.10.150 until 2099-01-01 00:00:00 UTC.
+
+Remove it from input.conf? [y/N]: y
+
+Removed host printer from input.conf.
+The previous version is input.conf.DATE.bak.
+
+A client using 192.168.10.11 keeps it until its lease runs out or it
+reconnects; then dhcpd gives it an address from the dynamic range.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

@@ -1,0 +1,2 @@
+dhcptool: option -f needs a value
+usage: dhcptool export [-f file] hosts | netboot

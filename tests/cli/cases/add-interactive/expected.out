@@ -1,0 +1,46 @@
+MAC address: zz
+  Not accepted: "zz" is not a MAC address: write six pairs of hex digits, such as 00:1a:2b:3c:4d:5e.
+MAC address: 00:00:5e:00:53:06
+  Not accepted: 00:00:5e:00:53:06 is already the hardware address of host pi (line 12).
+MAC address: 3C-22-FB-12-34-56
+  It has an active lease on 192.168.10.104 until 2099-01-01 00:00:00 UTC,
+  calling itself "Kitchen iPad".
+Host name [kitchen-ipad]: pi
+  Not accepted: host pi is already declared on line 12.
+Host name [kitchen-ipad]: 
+IP address [192.168.10.4]: 192.168.10.150
+  Not accepted: 192.168.10.150 is inside the dynamic range 192.168.10.100-192.168.10.200 (line 4): pick one outside it.
+IP address [192.168.10.4]: 192.168.10.1
+  Not accepted: 192.168.10.1 is named in an option statement, such as the router's or a name server's.
+IP address [192.168.10.4]: 192.168.10.3
+  Not accepted: 192.168.10.3 is leased to 00:aa:bb:cc:dd:02 until 2099-01-01 00:00:00 UTC.
+IP address [192.168.10.4]: 192.168.10.0
+  Not accepted: 192.168.10.0 is the network address of the subnet on line 2.
+IP address [192.168.10.4]: 
+Name the client is told (option host-name; - for none) [kitchen-ipad]: a"b
+  Not accepted: "a"b": the name sent to the client may not hold quotes, backslashes or control characters.
+Name the client is told (option host-name; - for none) [kitchen-ipad]: 
+NTP servers for this host only (option ntp-servers; the subnet gives its own) [use the subnet's: 192.168.10.1]: x..y
+  Not accepted: "x..y" is not an IP address or host name.
+NTP servers for this host only (option ntp-servers; the subnet gives its own) [use the subnet's: 192.168.10.1]: 192.168.10.1, 192.168.10.9
+
+It goes in subnet 192.168.10.0/24 (line 2),
+after host pixel-01 (line 17), at line 22:
+
+        host kitchen-ipad {
+                hardware ethernet 3c:22:fb:12:34:56;
+                fixed-address 192.168.10.4;
+                option host-name "kitchen-ipad";
+                option ntp-servers 192.168.10.1, 192.168.10.9;
+        }
+
+Add it to input.conf? [y/N]: y
+
+Added host kitchen-ipad (3c:22:fb:12:34:56) to input.conf.
+The previous version is input.conf.DATE.bak.
+
+It keeps 192.168.10.104 until it renews its lease or reconnects;
+then it gets 192.168.10.4.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

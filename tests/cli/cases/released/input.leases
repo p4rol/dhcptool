@@ -1,0 +1,12 @@
+lease 10.0.0.5 {
+	starts 1 2025/12/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:05;
+	client-hostname "tablet";
+}
+lease 10.0.0.5 {
+	starts 1 2025/12/01 00:00:00 UTC;
+	ends 2 2025/12/02 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:05;
+	client-hostname "tablet";
+}

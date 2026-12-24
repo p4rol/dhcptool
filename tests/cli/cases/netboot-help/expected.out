@@ -1,0 +1,13 @@
+usage: dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]
+
+Give a host of an OpenBSD dhcpd.conf(5) file a boot file and a boot
+server, so that its client can netboot, or take them away with
+"off"; then offer to restart dhcpd.  The host is a name, MAC or
+address, or is chosen from a list.
+
+  -D          do not test the new file with dhcpd -n
+  -y          take the default answers, and save without asking
+  -f file     change file instead of /etc/dhcpd.conf
+  -s address  the boot server (next-server); by default, this
+              machine's address on the host's subnet
+  -h          show this help

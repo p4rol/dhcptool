@@ -1,0 +1,2 @@
+dhcptool: unknown option -t
+usage: dhcptool hosts [-bci] [-f file]

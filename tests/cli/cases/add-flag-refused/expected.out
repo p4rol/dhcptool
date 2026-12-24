@@ -1,0 +1,20 @@
+  Not accepted: host pi is already declared on line 12.
+Host name: printer
+  Not accepted: 192.168.10.150 is inside the dynamic range 192.168.10.100-192.168.10.200 (line 4): pick one outside it.
+IP address [192.168.10.4]: 192.168.10.60
+
+It goes in subnet 192.168.10.0/24 (line 2),
+after host pixel-01 (line 17), at line 22:
+
+        host printer {
+                hardware ethernet 00:11:22:33:44:55;
+                fixed-address 192.168.10.60;
+                option host-name "printer";
+        }
+
+
+Added host printer (00:11:22:33:44:55) to input.conf.
+The previous version is input.conf.DATE.bak.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

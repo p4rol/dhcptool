@@ -1,0 +1,1 @@
+netboot -D -y -f input.conf -s 10.77.0.1 pxe pxelinux.0

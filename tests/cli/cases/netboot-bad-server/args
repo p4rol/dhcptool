@@ -1,0 +1,1 @@
+netboot -D -y -f input.conf -s boot.example pxe pxelinux.0

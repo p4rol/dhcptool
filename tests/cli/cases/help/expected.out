@@ -1,0 +1,13 @@
+usage: dhcptool leases [-AEFHcs] [-f file]
+
+List the leases in an OpenBSD dhcpd(8) lease file.
+
+  -A       show leases in every state
+  -E       show expired and abandoned leases only
+  -F       show active leases only (the default, except with -s)
+  -H       show every record for an address, not only the latest
+  -c       write CSV instead of a table
+  -s       count records and leased time per address (every
+           record, every state unless -E or -F is given)
+  -f file  read file instead of /var/db/dhcpd.leases
+  -h       show this help

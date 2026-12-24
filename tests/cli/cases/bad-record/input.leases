@@ -1,0 +1,20 @@
+lease 10.0.0.1 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:01;
+	client-hostname "good";
+}
+lease 10.0.0.2 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2026/02/30 00:00:00 UTC;
+}
+lease 10.0.0.300 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+}
+lease 10.0.0.4 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:04;
+	client-hostname "also-good";
+}

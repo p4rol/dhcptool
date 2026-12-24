@@ -1,0 +1,4 @@
+ip,mac,state,starts,ends,uid,hostname
+10.0.0.1,aa:aa:aa:aa:aa:01,active,2026-01-01T00:00:00Z,2099-01-01T00:00:00Z,,first
+10.0.0.2,aa:aa:aa:aa:aa:02,active,2026-01-01T00:00:00Z,2099-01-01T00:00:00Z,,
+10.0.0.10,aa:aa:aa:aa:aa:10,active,2026-01-01T00:00:00Z,2099-01-01T00:00:00Z,01:aa,ten

@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "input.conf"
+usage: dhcptool hosts [-bci] [-f file]

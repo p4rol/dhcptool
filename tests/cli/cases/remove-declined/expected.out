@@ -1,0 +1,11 @@
+
+Host pi is lines 6-10 of input.conf:
+
+      6          host pi {
+      7                  hardware ethernet 00:00:5e:00:53:06;
+      8                  fixed-address 192.168.10.2;
+      9          }
+     10  
+
+Remove it from input.conf? [y/N]: n
+Stopped: nothing was changed.

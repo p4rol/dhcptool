@@ -1,0 +1,16 @@
+
+Host oneline (line 26):
+  boot file    none
+  boot server  none
+
+Host oneline will be:
+
+     26          host oneline { hardware ethernet 02:00:00:4e:42:04; fixed-address 10.77.0.8; next-server 10.77.0.1; filename "pxelinux.0"; }
+
+
+Host oneline now netboots: boot file "pxelinux.0" from 10.77.0.1.
+The previous version is input.conf.DATE.bak.
+A client gets the change the next time it starts.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

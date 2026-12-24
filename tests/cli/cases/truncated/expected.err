@@ -1,0 +1,1 @@
+dhcptool: input.leases:9: lease 10.0.0.2 skipped: no ";" at the end of "ends 4 20"

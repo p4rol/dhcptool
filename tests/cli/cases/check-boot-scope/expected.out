@@ -1,0 +1,4 @@
+input.conf:2: filename "pxelinux.0" is outside a host block, so every client of dhcpd gets it as its boot file
+input.conf:6: filename "lan.kpxe" is outside a host block, so every client in shared-network lan (line 5) gets it as its boot file
+input.conf:8: filename "uefi/auto_install" is outside a host block, so every client in subnet 10.77.0.0 netmask 255.255.255.0 (line 7) gets it as its boot file
+1 host, 1 subnet: 3 problems found

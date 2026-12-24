@@ -1,0 +1,2 @@
+dhcptool: unexpected argument "input.conf"
+usage: dhcptool subnets [-cL] [-f file] [-l file]

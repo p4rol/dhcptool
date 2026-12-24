@@ -1,0 +1,6 @@
+
+Host pxe (line 5):
+  boot file    none
+  boot server  none
+
+Host pxe does not netboot: nothing was changed.

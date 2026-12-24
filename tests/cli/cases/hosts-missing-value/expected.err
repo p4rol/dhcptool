@@ -1,0 +1,2 @@
+dhcptool: option -f needs a value
+usage: dhcptool hosts [-bci] [-f file]

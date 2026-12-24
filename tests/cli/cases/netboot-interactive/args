@@ -1,0 +1,1 @@
+netboot -D -f input.conf

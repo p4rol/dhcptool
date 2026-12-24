@@ -1,0 +1,18 @@
+lease 10.0.0.1 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet aa:aa:aa:aa:aa:01;
+	client-hostname "first";
+}
+lease 10.0.0.2 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet aa:aa:aa:aa:aa:02;
+}
+lease 10.0.0.10 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet aa:aa:aa:aa:aa:10;
+	uid 01:aa;
+	client-hostname "ten";
+}

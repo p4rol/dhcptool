@@ -1,0 +1,1 @@
+netboot -D -y -f input.conf 02:00:00:4e:42:02 off

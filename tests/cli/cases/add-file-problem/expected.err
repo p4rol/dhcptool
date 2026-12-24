@@ -1,0 +1,2 @@
+dhcptool: input.conf:26: host broken skipped: bad hardware "ethernet zz:zz"
+dhcptool: input.conf has problems: fix them before adding a host

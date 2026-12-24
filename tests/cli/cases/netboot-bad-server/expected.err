@@ -1,0 +1,2 @@
+dhcptool: -s boot.example: give an IPv4 address, such as 192.168.10.1; dhcpd looks names up when it starts, and does not start if it cannot
+usage: dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]

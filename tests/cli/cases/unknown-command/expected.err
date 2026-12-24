@@ -1,0 +1,11 @@
+dhcptool: unknown command "frobnicate"
+usage: dhcptool add [-DLy] [-f file] [-i address] [-l file] [-m mac] [-n name]
+       dhcptool check [-L] [-f file] [-l file] [-T dir] [-t percent]
+       dhcptool export [-f file] hosts | netboot
+       dhcptool hosts [-bci] [-f file]
+       dhcptool leases [-AEFHcs] [-f file]
+       dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]
+       dhcptool remove [-Dy] [-f file] [-l file] [name | mac | address]
+       dhcptool subnets [-cL] [-f file] [-l file]
+       dhcptool tidy [-Dny] [-f file]
+       dhcptool -h | -V

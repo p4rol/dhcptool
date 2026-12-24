@@ -1,0 +1,6 @@
+hostname,ip,mac
+labprinter,"10.0.2.1,printer.lab.home.arpa",printer-ethers
+mini-1,192.168.10.4,00:00:5e:00:53:01
+pixel-01,192.168.10.9,00:00:5e:00:53:94
+pixel-02,192.168.10.10,00:00:5e:00:53:aa
+raspberrypi,192.168.10.2,00:00:5e:00:53:06

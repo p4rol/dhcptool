@@ -1,0 +1,2 @@
+dhcptool: input.leases:9: lease 10.0.0.2 skipped: bad ends time "4 2026/02/30 00:00:00 UTC"
+dhcptool: input.leases:11: bad lease line "lease 10.0.0.300 {"

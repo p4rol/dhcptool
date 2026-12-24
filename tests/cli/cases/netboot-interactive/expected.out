@@ -1,0 +1,38 @@
+Hosts:
+
+    1  booted               10.77.0.6        02:00:00:4e:42:02
+    2  grouped              10.77.0.7        02:00:00:4e:42:03
+    3  nomac                10.77.0.9        -
+    4  oneline              10.77.0.8        02:00:00:4e:42:04
+    5  pxe                  10.77.0.5        02:00:00:4e:42:01
+
+Which host (number, name, MAC or address): pxe
+
+Host pxe (line 5):
+  boot file    none
+  boot server  none
+
+Boot file (filename; off for none): bad file
+  Not accepted: the name has a blank, a '"', a '\' or a byte that is not printable ASCII.
+Boot file (filename; off for none): pxelinux.0
+Boot server (next-server): boot.example
+  Not accepted: give an IPv4 address, such as 192.168.10.1; dhcpd looks names up when it starts, and does not start if it cannot.
+Boot server (next-server): 10.77.0.1
+
+Host pxe will be:
+
+      5          host pxe {
+      6                  hardware ethernet 02:00:00:4e:42:01;
+      7                  fixed-address 10.77.0.5;
+      8                  next-server 10.77.0.1;
+      9                  filename "pxelinux.0";
+     10          }
+
+Change host pxe in input.conf? [y/N]: y
+
+Host pxe now netboots: boot file "pxelinux.0" from 10.77.0.1.
+The previous version is input.conf.DATE.bak.
+A client gets the change the next time it starts.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

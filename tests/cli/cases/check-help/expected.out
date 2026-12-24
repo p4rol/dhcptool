@@ -1,0 +1,13 @@
+usage: dhcptool check [-L] [-f file] [-l file] [-T dir] [-t percent]
+
+Find mistakes in an OpenBSD dhcpd.conf(5) file, and conflicts
+between it and the active leases.
+
+  -L          do not read a lease file
+  -f file     read file instead of /etc/dhcpd.conf
+  -l file     read leases from file instead of
+              /var/db/dhcpd.leases
+  -T dir      check that the boot file of each host that netboots
+              is in dir, the directory that tftpd serves
+  -t percent  report ranges at least this full (default 90)
+  -h          show this help

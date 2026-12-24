@@ -1,0 +1,1 @@
+check -f input.conf -l does-not-exist.leases

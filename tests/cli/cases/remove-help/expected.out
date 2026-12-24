@@ -1,0 +1,10 @@
+usage: dhcptool remove [-Dy] [-f file] [-l file] [name | mac | address]
+
+Remove a host from an OpenBSD dhcpd.conf(5) file, chosen by name,
+MAC or address, or from a list; then offer to restart dhcpd.
+
+  -D       do not test the new file with dhcpd -n
+  -y       remove it without asking first
+  -f file  change file instead of /etc/dhcpd.conf
+  -l file  read leases from file instead of /var/db/dhcpd.leases
+  -h       show this help

@@ -1,0 +1,3 @@
+dhcptool: input.conf:12: host laptop not exported: it has no fixed-address
+dhcptool: input.conf:15: host noname not exported: it is given no name (no option host-name, and use-host-decl-names is not on)
+dhcptool: input.conf:35: host labprinter: fixed-address printer.lab.home.arpa not exported: it is a name, not an address

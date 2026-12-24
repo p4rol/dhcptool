@@ -1,0 +1,15 @@
+lease 10.0.0.5 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 5 2026/01/02 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:05;
+}
+lease 10.0.0.6 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 6 2026/01/03 00:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:06;
+}
+lease 10.0.0.5 {
+	starts 5 2026/01/02 00:00:00 UTC;
+	ends 5 2026/01/02 12:00:00 UTC;
+	hardware ethernet 00:00:00:00:00:05;
+}

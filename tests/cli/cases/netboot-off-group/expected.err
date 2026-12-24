@@ -1,0 +1,1 @@
+dhcptool: host grouped gets its boot file from line 19, outside its host block: change that line instead

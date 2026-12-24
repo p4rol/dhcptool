@@ -1,0 +1,1 @@
+check -L -T . -f input.conf

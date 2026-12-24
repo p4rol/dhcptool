@@ -1,0 +1,2 @@
+dhcptool: boot file "a"b": the name has a blank, a '"', a '\' or a byte that is not printable ASCII
+usage: dhcptool netboot [-Dy] [-f file] [-s address] [host [file | off]]

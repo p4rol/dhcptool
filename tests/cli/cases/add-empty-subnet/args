@@ -1,0 +1,1 @@
+add -D -y -m 00:11:22:33:44:55 -n printer -f input.conf -l input.leases

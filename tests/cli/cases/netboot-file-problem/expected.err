@@ -1,0 +1,2 @@
+dhcptool: input.conf:4: bad "filename bios/auto_install": dhcpd wants one quoted file name
+dhcptool: input.conf has problems: fix them before changing a host

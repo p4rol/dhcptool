@@ -1,0 +1,3 @@
+IP address       MAC address        State      Starts (UTC)         Ends (UTC)           Hostname
+10.0.0.3         00:1a:2b:3c:4d:03  expired    2000-01-01 00:00:00  2000-01-02 00:00:00  old-phone
+10.0.0.4         00:1a:2b:3c:4d:04  abandoned  2026-01-01 00:00:00  2099-01-01 00:00:00  -

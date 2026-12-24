@@ -1,0 +1,1 @@
+tidy -D -y -f input.conf

@@ -1,0 +1,1 @@
+dhcptool: input.conf:28: host nomac not exported: it netboots, but has no Ethernet address

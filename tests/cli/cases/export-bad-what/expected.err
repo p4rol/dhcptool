@@ -1,0 +1,2 @@
+dhcptool: cannot export "ranges": only hosts or netboot
+usage: dhcptool export [-f file] hosts | netboot

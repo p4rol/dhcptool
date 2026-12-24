@@ -1,0 +1,19 @@
+
+Host booted (line 11):
+  boot file    "bios/auto_install" (line 15)
+  boot server  10.77.0.1 (line 14)
+
+Host booted will be:
+
+     11          host booted {
+     12                  hardware ethernet 02:00:00:4e:42:02;
+     13                  fixed-address 10.77.0.6;
+     14          }
+
+
+Host booted no longer netboots.
+The previous version is input.conf.DATE.bak.
+A client gets the change the next time it starts.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

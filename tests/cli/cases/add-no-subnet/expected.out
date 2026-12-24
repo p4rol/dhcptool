@@ -1,0 +1,6 @@
+MAC address: 00:11:22:33:44:55
+Host name: printer
+IP address: 10.0.0.5
+  Not accepted: 10.0.0.5 is in no subnet of this file, so dhcpd could not give it.
+IP address: 
+Stopped: nothing was changed.

@@ -1,0 +1,16 @@
+
+Host pxe (line 5):
+  boot file    none
+  boot server  none
+
+Host pxe will be:
+
+      5          host pxe {
+      6                  hardware ethernet 02:00:00:4e:42:01;
+      7                  fixed-address 10.77.0.5;
+      8                  next-server 10.77.0.1;
+      9                  filename "pxelinux.0";
+     10          }
+
+Change host pxe in input.conf? [y/N]: n
+Stopped: nothing was changed.

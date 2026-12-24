@@ -1,0 +1,4 @@
+Hostname  IP address  MAC address        Boot file          Boot server
+booted    10.77.0.6   02:00:00:4e:42:02  bios/auto_install  10.77.0.1
+grouped   10.77.0.7   02:00:00:4e:42:03  uefi/auto_install  -
+nomac     10.77.0.9   -                  pxelinux.0         -

@@ -1,0 +1,12 @@
+lease 192.168.10.150 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+	client-hostname "phone";
+}
+lease 192.168.11.150 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:02;
+	client-hostname "visitor";
+}

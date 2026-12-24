@@ -1,0 +1,27 @@
+
+2 hosts match:
+
+    1  laptop               192.168.10.12    00:11:22:33:44:03
+    2  laptop-guest         192.168.11.12    00:11:22:33:44:03
+
+Which of them, 1 to 2: 3
+  Not accepted: give the number at the start of a line above.
+Which of them, 1 to 2: 2
+
+Host laptop-guest is lines 24-27 of input.conf:
+
+     24          host laptop-guest {
+     25                  hardware ethernet 00:11:22:33:44:03;
+     26                  fixed-address 192.168.11.12;
+     27          }
+
+Remove it from input.conf? [y/N]: y
+
+Removed host laptop-guest from input.conf.
+The previous version is input.conf.DATE.bak.
+
+A client using 192.168.11.12 keeps it until its lease runs out or it
+reconnects; then dhcpd gives it an address from the dynamic range.
+
+dhcpd reads /etc/dhcpd.conf, not input.conf,
+so it was not restarted.

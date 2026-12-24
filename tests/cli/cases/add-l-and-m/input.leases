@@ -1,0 +1,16 @@
+lease 192.168.10.104 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 3c:22:fb:12:34:56;
+	client-hostname "Kitchen iPad";
+}
+lease 192.168.10.150 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:01;
+}
+lease 192.168.10.3 {
+	starts 4 2026/01/01 00:00:00 UTC;
+	ends 4 2099/01/01 00:00:00 UTC;
+	hardware ethernet 00:aa:bb:cc:dd:02;
+}

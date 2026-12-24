@@ -1,0 +1,17 @@
+MAC address: 00:11:22:33:44:55
+Host name: printer
+IP address [192.168.10.4]: 
+Name the client is told (option host-name; - for none) [printer]: 
+NTP servers for this host only (option ntp-servers; the subnet gives its own) [use the subnet's: 192.168.10.1]: 
+
+It goes in subnet 192.168.10.0/24 (line 2),
+after host pixel-01 (line 17), at line 22:
+
+        host printer {
+                hardware ethernet 00:11:22:33:44:55;
+                fixed-address 192.168.10.4;
+                option host-name "printer";
+        }
+
+Add it to input.conf? [y/N]: n
+Stopped: nothing was changed.

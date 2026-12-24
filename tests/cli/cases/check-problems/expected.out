@@ -1,0 +1,12 @@
+input.conf:3: range 192.168.10.250-192.168.11.10 is not inside subnet 192.168.10.0 netmask 255.255.255.0 (line 1), so dhcpd will not start
+input.conf:6: host nas2: dhcpd never gives fixed-address 192.168.10.20, as host nas (line 5) has the same hardware address 00:11:22:33:44:01 and an address on the same network
+input.conf:7: host printer: fixed-address 192.168.10.10 is also that of host nas (line 5)
+input.conf:8: host camera: fixed-address 192.168.10.150 is inside the range 192.168.10.100-192.168.10.200 (line 2), so dhcpd may lease it to another client
+input.conf:9: host tv has neither a hardware address nor a dhcp-client-identifier, so no client matches it
+input.conf:10: host Printer: the name is also declared on line 7
+input.conf:10: host Printer: fixed-address 192.168.10.255 is the broadcast address of subnet 192.168.10.0 netmask 255.255.255.0 (line 1)
+input.conf:10: host Printer: fixed-address 192.168.10.255 is inside the range 192.168.10.250-192.168.11.10 (line 3), so dhcpd may lease it to another client
+input.conf:11: host old: fixed-address 10.1.1.1 is in no subnet, so dhcpd never gives it
+input.conf:12: host phone: fixed-address 192.168.10.40 is leased to 00:aa:bb:cc:dd:01 until 2099-01-01 00:00:00 UTC (input.leases line 1)
+input.conf:12: host phone has a dynamic lease on 192.168.10.120, on the same network as its fixed-address: 00:11:22:33:44:07 until 2099-01-01 00:00:00 UTC (input.leases line 6)
+8 hosts, 1 subnet, 2 active leases: 11 problems found

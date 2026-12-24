@@ -1,0 +1,10 @@
+usage: dhcptool subnets [-cL] [-f file] [-l file]
+
+Show how big each subnet in an OpenBSD dhcpd.conf(5) file is, and
+how much of its dynamic range is leased.
+
+  -c       write CSV instead of a table
+  -L       do not read a lease file
+  -f file  read file instead of /etc/dhcpd.conf
+  -l file  read leases from file instead of /var/db/dhcpd.leases
+  -h       show this help

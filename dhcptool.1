@@ -1,0 +1,696 @@
+.\" Copyright (c) 2024-2026 p4rol
+.\"
+.\" Permission to use, copy, modify, and distribute this software for any
+.\" purpose with or without fee is hereby granted, provided that the above
+.\" copyright notice and this permission notice appear in all copies.
+.\"
+.\" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+.\" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+.\" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+.\" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+.\" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+.\" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+.\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+.\"
+.Dd December 24, 2026
+.Dt DHCPTOOL 1
+.Os
+.Sh NAME
+.Nm dhcptool
+.Nd manage the hosts of dhcpd and show its leases and subnets
+.Sh SYNOPSIS
+.Nm dhcptool
+.Cm add
+.Op Fl DLy
+.Op Fl f Ar file
+.Op Fl i Ar address
+.Op Fl l Ar file
+.Op Fl m Ar mac
+.Op Fl n Ar name
+.Nm dhcptool
+.Cm check
+.Op Fl L
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Op Fl T Ar dir
+.Op Fl t Ar percent
+.Nm dhcptool
+.Cm export
+.Op Fl f Ar file
+.Cm hosts | netboot
+.Nm dhcptool
+.Cm hosts
+.Op Fl bci
+.Op Fl f Ar file
+.Nm dhcptool
+.Cm leases
+.Op Fl AEFHcs
+.Op Fl f Ar file
+.Nm dhcptool
+.Cm netboot
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl s Ar address
+.Op Ar host Op Ar file | Cm off
+.Nm dhcptool
+.Cm remove
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Op Ar name | mac | address
+.Nm dhcptool
+.Cm subnets
+.Op Fl cL
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Nm dhcptool
+.Cm tidy
+.Op Fl Dny
+.Op Fl f Ar file
+.Nm dhcptool
+.Fl h | Fl V
+.Sh DESCRIPTION
+.Nm
+reads the configuration file and the lease file of
+.Xr dhcpd 8 .
+Only
+.Cm add ,
+.Cm netboot ,
+.Cm remove
+and
+.Cm tidy
+change a file, and only the configuration file.
+Before one of them saves the file, it:
+.Bl -bullet
+.It
+shows the change and asks, unless
+.Fl y
+is given;
+.It
+tests the new file with
+.Ic dhcpd -n ;
+.It
+keeps the old file next to it as
+.Pa file.YYYY-MM-DD-HHMMSS.bak .
+.El
+.Pp
+It does not change a file that has problems, or a file that changed while it
+asked its questions.
+Changing
+.Pa /etc/dhcpd.conf
+needs root: run these commands with
+.Xr doas 1 .
+.Pp
+The commands are as follows:
+.Bl -tag -width Ds
+.It Xo
+.Cm add
+.Op Fl DLy
+.Op Fl f Ar file
+.Op Fl i Ar address
+.Op Fl l Ar file
+.Op Fl m Ar mac
+.Op Fl n Ar name
+.Xc
+Add a host.
+.Nm
+asks for each value that no option gives, one at a time:
+.Bl -enum
+.It
+the MAC address;
+.It
+the host name, by default the name that the client gives in its lease;
+.It
+the subnet, if the file has more than one;
+.It
+the fixed address, by default the first free address outside the dynamic
+ranges;
+.It
+the name that the client is told, in option host-name, by default the host
+name;
+.It
+the NTP servers, in option ntp-servers.
+.El
+.Pp
+An empty answer takes the default in brackets.
+.Nm
+refuses an answer that it cannot use, gives the reason, and asks again.
+For example, it refuses an address that another host or lease has, or an
+address in a dynamic range.
+It checks a value from an option in the same way.
+.Pp
+If the file gives the subnet no NTP servers, the default is this machine's
+own address on the subnet.
+This machine must then run
+.Xr ntpd 8
+and listen on that address.
+.Pp
+.Nm
+adds the host block after the last host in its subnet, with the same indent.
+Then it offers to restart dhcpd, which reads its file only when it starts.
+If dhcpd does not start,
+.Nm
+puts the old file back and restarts dhcpd with it.
+A client keeps its dynamic lease until it renews it or reconnects; then it
+gets the fixed address.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Ic dhcpd -n .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl i Ar address
+The fixed address.
+.It Fl L
+Choose the client from the active leases of clients that have no host.
+.It Fl l Ar file
+Read the leases from
+.Ar file
+instead of
+.Pa /var/db/dhcpd.leases .
+.It Fl m Ar mac
+The MAC address, such as
+.Ql 3c:22:fb:12:34:56 .
+.It Fl n Ar name
+The host name.
+.It Fl y
+Take the default answers, and save without asking.
+.Nm
+still asks for a value that has no default, and whether to restart dhcpd.
+.El
+.It Xo
+.Cm check
+.Op Fl L
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Op Fl T Ar dir
+.Op Fl t Ar percent
+.Xc
+Find mistakes in the configuration file, and conflicts with the active
+leases.
+.Cm check
+writes each problem on a line of its own, as
+.Ar file : Ns Ar line : Ns Ar message .
+A last line counts the hosts, subnets, active leases and problems.
+.Pp
+In the configuration file,
+.Cm check
+finds:
+.Bl -bullet -compact
+.It
+one fixed address given to two clients;
+.It
+a host that dhcpd never uses, because an earlier host on the same network has
+its hardware address;
+.It
+two hosts with the same name;
+.It
+a fixed address in no subnet, or the network or broadcast address of its
+subnet;
+.It
+a fixed address in a dynamic range;
+.It
+a range outside its subnet, which stops dhcpd from starting;
+.It
+a host that no client can match, with no hardware address and no option
+dhcp-client-identifier;
+.It
+a filename outside a host block, which gives a boot file to every client in
+the subnet, the shared-network or the whole file.
+.El
+.Pp
+With the active leases,
+.Cm check
+finds:
+.Bl -bullet -compact
+.It
+a fixed address leased to another client;
+.It
+a client with a dynamic lease on the network of its own fixed address;
+.It
+a shared network whose ranges are nearly all in use.
+.El
+.Pp
+The subnets of one shared-network count as one network.
+.Cm check
+does not look up a fixed address that is a host name.
+.Bl -tag -width Ds
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl L
+Do not read the leases.
+.It Fl l Ar file
+Read the leases from
+.Ar file
+instead of
+.Pa /var/db/dhcpd.leases .
+.It Fl T Ar dir
+Also check the boot file of each host that netboots.
+It must be a file in
+.Ar dir ,
+the directory that
+.Xr tftpd 8
+serves, and everyone must be able to read it.
+.It Fl t Ar percent
+Report ranges that are at least
+.Ar percent
+in use, from 1 to 100, instead of 90.
+.El
+.It Xo
+.Cm export
+.Op Fl f Ar file
+.Cm hosts | netboot
+.Xc
+.Cm hosts :
+write the hosts as
+.Xr hosts 5
+lines, for another program such as
+.Ql unboundtool import .
+Each line has a fixed address, a tab, and the name that dhcpd gives the
+client.
+That name comes from option host-name, or from the host block with
+use-host-decl-names.
+.Pp
+.Cm export
+leaves out a host with no fixed address, a host with no name, and a fixed
+address that is a host name.
+It also leaves out a name that is not plain text, such as one in hex.
+.Pp
+.Cm netboot :
+write a line for each host that netboots.
+Its fields, separated by tabs, are the host name, MAC address, first fixed
+address, boot file and boot server.
+A dash stands for an address or boot server that the host does not have.
+.Cm export
+leaves out a host without an Ethernet address, and a boot file that is not
+plain text.
+.Pp
+.Cm export
+writes a note about each host it leaves out to standard error.
+If it cannot read part of the file, it writes nothing and exits 1.
+.Bl -tag -width Ds
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.El
+.It Xo
+.Cm hosts
+.Op Fl bci
+.Op Fl f Ar file
+.Xc
+List the hosts, sorted by name: the name, the fixed addresses and the
+hardware address of each.
+.Cm hosts
+finds host blocks anywhere, also in subnet, shared-network and group blocks.
+A dash stands for a value that the host does not give.
+.Bl -tag -width Ds
+.It Fl b
+List only the hosts that netboot, with two more columns: the boot file and
+the boot server.
+In CSV, the fields filename and next_server follow.
+.It Fl c
+Write CSV (RFC 4180) with a header line, in place of a table.
+The fields are hostname, ip and mac.
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl i
+Sort by the first fixed address.
+Hosts without one come last.
+.El
+.It Xo
+.Cm leases
+.Op Fl AEFHcs
+.Op Fl f Ar file
+.Xc
+List the leases: for each address, the MAC address, the state, the start and
+end, and the name that the client gives.
+By default,
+.Cm leases
+lists the active leases only.
+.Pp
+dhcpd adds a record to the file each time a lease changes.
+As in dhcpd, the last record for an address counts.
+A lease is active until it ends, then expired.
+It is abandoned when dhcpd finds its address in use by an unknown client.
+Times are in UTC.
+.Pp
+Clients choose their own names.
+.Cm leases
+writes a backslash, a space and each byte that is not printable ASCII as
+.Xr vis 1
+does, such as
+.Ql \e033
+for an escape.
+.Bl -tag -width Ds
+.It Fl A
+List leases in every state.
+.It Fl E
+List the expired and abandoned leases only.
+.It Fl F
+List the active leases only.
+This is the default, except with
+.Fl s .
+.It Fl H
+List every record of each address, in file order.
+.It Fl c
+Write CSV (RFC 4180) with a header line, in place of a table.
+The fields are ip, mac, state, starts, ends, uid and hostname.
+Times are in ISO 8601 form, such as
+.Ql 2026-01-01T10:00:00Z .
+With
+.Fl s ,
+the fields are ip, leases and seconds.
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /var/db/dhcpd.leases .
+.It Fl s
+For each address, count its records and add up their times, from start to
+end.
+Every record counts, in every state unless
+.Fl E
+or
+.Fl F
+is given.
+.El
+.Pp
+Give at most one of
+.Fl A ,
+.Fl E
+and
+.Fl F .
+.It Xo
+.Cm netboot
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl s Ar address
+.Op Ar host Op Ar file | Cm off
+.Xc
+Give a host a boot file and a boot server, so that its client can netboot.
+.Cm netboot
+writes them in the host block as filename and next-server, in place of any
+that are there.
+With
+.Cm off ,
+it removes them.
+.Pp
+The host is a name, MAC address or fixed address, or is chosen from a list,
+as for
+.Cm remove .
+.Nm
+asks for the boot file and the boot server if the command line does not give
+them.
+The default boot server is this machine's own address on the subnet of the
+host.
+.Nm
+refuses a boot file with blanks, quotes or backslashes, or one longer than
+127 bytes.
+It refuses a boot server that is not an IPv4 address.
+.Pp
+A host can also get a boot file from a block around it, such as a group.
+.Cm off
+does not change that block.
+.Pp
+After it saves the file,
+.Nm
+offers to restart dhcpd, as
+.Cm add
+does.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Ic dhcpd -n .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl s Ar address
+The boot server.
+.It Fl y
+Take the default answers, and save without asking.
+.El
+.It Xo
+.Cm remove
+.Op Fl Dy
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Op Ar name | mac | address
+.Xc
+Remove a host, chosen by its name, MAC address or fixed address.
+Without an argument,
+.Nm
+lists the hosts and asks which one, by number or as above.
+If more than one host matches, it lists them and asks again.
+.Pp
+.Cm remove
+removes the host block and the comment lines directly above it.
+Then it offers to restart dhcpd, as
+.Cm add
+does.
+A client keeps the host's fixed address until its lease ends or it
+reconnects.
+Then it gets an address from a dynamic range.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Ic dhcpd -n .
+.It Fl f Ar file
+Change
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl l Ar file
+Read the leases from
+.Ar file
+instead of
+.Pa /var/db/dhcpd.leases .
+.It Fl y
+Remove the host without asking.
+.Nm
+still asks whether to restart dhcpd.
+.El
+.It Xo
+.Cm subnets
+.Op Fl cL
+.Op Fl f Ar file
+.Op Fl l Ar file
+.Xc
+Show how big each subnet is, and how much of its dynamic range is in use.
+The subnets of a shared-network are shown together, with a total row.
+The columns are:
+.Bl -tag -width "Outside range"
+.It Subnet
+the network and its prefix length, or its netmask if that is not a prefix
+.It Size
+the usable addresses: all but the network and broadcast addresses, except in
+a /31 or /32
+.It Fixed
+the fixed addresses in the subnet
+.It Range
+the addresses in the dynamic ranges
+.It Leased
+the active leases in the ranges
+.It Abandoned
+the abandoned leases in the ranges, if there are any
+.It Free
+the addresses in the ranges that are not leased or abandoned
+.It Used
+the part of the ranges that is not free, rounded down
+.It Unused
+the usable addresses in no range and no fixed-address statement
+.It Outside range
+the active leases outside the ranges, if there are any
+.El
+.Pp
+An expired lease counts as free, as dhcpd gives the address out again.
+.Bl -tag -width Ds
+.It Fl c
+Write CSV (RFC 4180) with a header line, one line for each subnet and no
+totals.
+The fields are network, netmask, prefix, shared_network, size, fixed, range,
+leased, abandoned, free, unused and outside_range.
+.It Fl f Ar file
+Read
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl L
+Do not read the leases.
+The lease columns show a dash, or are empty in CSV.
+.It Fl l Ar file
+Read the leases from
+.Ar file
+instead of
+.Pa /var/db/dhcpd.leases .
+.El
+.It Xo
+.Cm tidy
+.Op Fl Dny
+.Op Fl f Ar file
+.Xc
+Indent the configuration file evenly: one unit more for each
+.Ql {\ }
+block that a line is in.
+The unit is the indent that most lines already use, or else a tab.
+.Cm tidy
+also removes blanks at the ends of lines.
+It changes nothing else, so dhcpd does not need to restart.
+.Bl -tag -width Ds
+.It Fl D
+Do not test the new file with
+.Ic dhcpd -n .
+.It Fl f Ar file
+Tidy
+.Ar file
+instead of
+.Pa /etc/dhcpd.conf .
+.It Fl n
+List the lines that would change, and exit 1 if there are any.
+This only reads the file, so it does not need root.
+.It Fl y
+Save without asking.
+.El
+.El
+.Pp
+Each command takes
+.Fl h ,
+which shows its options.
+Without a command,
+.Fl h
+lists the commands, and
+.Fl V
+shows the version.
+.Sh FILES
+.Bl -tag -width "/var/db/dhcpd.leases" -compact
+.It Pa /etc/dhcpd.conf
+the configuration file
+.It Pa /etc/dhcpd.conf.YYYY-MM-DD-HHMMSS.bak
+the file before each change;
+.Nm
+never deletes these
+.It Pa /var/db/dhcpd.leases
+the lease file
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Cm check
+exits 1 if it finds a problem, and
+.Cm tidy Fl n
+if a line would change.
+.Cm add ,
+.Cm netboot ,
+.Cm remove
+and
+.Cm tidy
+exit 1 if they stop before saving, such as after the answer no.
+.Pp
+If
+.Nm
+cannot read part of a file, it writes a message about each part to standard
+error, with its line number.
+It works with the rest of the file, but exits 1.
+.Sh EXAMPLES
+See what tidying the configuration would change, then do it:
+.Bd -literal -offset indent
+$ dhcptool tidy -n
+$ doas dhcptool tidy
+.Ed
+.Pp
+Give a fixed address to a client that has just had a dynamic lease:
+.Bd -literal -offset indent
+$ doas dhcptool add -L
+.Ed
+.Pp
+Add a host from a script, with the suggested address:
+.Bd -literal -offset indent
+$ doas dhcptool add -y -m 3c:22:fb:12:34:56 -n kitchen-ipad </dev/null
+.Ed
+.Pp
+Remove a host, chosen from the list:
+.Bd -literal -offset indent
+$ doas dhcptool remove
+.Ed
+.Pp
+Remove the host with a given MAC address, after seeing its block:
+.Bd -literal -offset indent
+$ doas dhcptool remove 3c:22:fb:12:34:56
+.Ed
+.Pp
+Let a host netboot from this machine, then list the hosts that netboot:
+.Bd -literal -offset indent
+$ doas dhcptool netboot newbox bios/auto_install
+$ dhcptool hosts -b
+.Ed
+.Pp
+Check that every boot file is in the directory that tftpd serves:
+.Bd -literal -offset indent
+$ dhcptool check -T /tftpboot
+.Ed
+.Pp
+Check the configuration and the leases dhcpd is using:
+.Bd -literal -offset indent
+$ dhcptool check
+/etc/dhcpd.conf:7: host printer: fixed-address 192.168.10.10 is also \e
+that of host nas (line 5)
+8 hosts, 1 subnet, 2 active leases: 1 problem found
+.Ed
+.Pp
+Check a new configuration file on its own before installing it:
+.Bd -literal -offset indent
+$ dhcptool check -L -f dhcpd.conf.new
+.Ed
+.Sh SEE ALSO
+.Xr doas 1 ,
+.Xr vis 1 ,
+.Xr dhcpd.conf 5 ,
+.Xr dhcpd.leases 5 ,
+.Xr ethers 5 ,
+.Xr hosts 5 ,
+.Xr dhcpd 8 ,
+.Xr ntpd 8 ,
+.Xr rcctl 8 ,
+.Xr tftpd 8
+.Sh AUTHORS
+.An p4rol
+.Sh CAVEATS
+.Cm check
+and
+.Cm hosts
+do not check everything that dhcpd checks.
+Use
+.Ql dhcpd -n -c Ar file
+to test a configuration file.
+.Pp
+A client can choose a name that a spreadsheet reads as a formula, such as
+one that starts with
+.Ql = .
+The CSV output of
+.Cm leases
+keeps such names as they are.
+.Pp
+An interrupt, such as Ctrl-C, while a command saves the file takes effect
+when the file is whole again.
+The new file is then in place with its backup, or the old file is back.
+.Pp
+.Cm check Fl T
+follows a symbolic link from outside the chroot of tftpd.
+Use relative links in that directory.
+.Pp
+.Nm
+does not change a file if the name of its backup would be longer than
+.Dv PATH_MAX ,
+1024 bytes on
+.Ox .

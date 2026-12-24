@@ -1,0 +1,11 @@
+usage: dhcptool tidy [-Dny] [-f file]
+
+Indent an OpenBSD dhcpd.conf(5) file evenly: each line by how deep
+it is in { } blocks, one unit a level, using the unit most of the
+file already uses.  Only blanks at the ends of lines change.
+
+  -D       do not test the new file with dhcpd -n
+  -n       only show what would change (exit 1 if anything would)
+  -y       save without asking first
+  -f file  tidy file instead of /etc/dhcpd.conf
+  -h       show this help

@@ -1,0 +1,10 @@
+usage: dhcptool hosts [-bci] [-f file]
+
+List the hosts in an OpenBSD dhcpd.conf(5) file.
+
+  -b       list only the hosts that netboot, with their boot file
+           and boot server
+  -c       write CSV instead of a table
+  -i       sort by IP address instead of host name
+  -f file  read file instead of /etc/dhcpd.conf
+  -h       show this help

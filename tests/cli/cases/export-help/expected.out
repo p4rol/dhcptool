@@ -1,0 +1,15 @@
+usage: dhcptool export [-f file] hosts | netboot
+
+hosts: write the hosts of an OpenBSD dhcpd.conf(5) file as hosts(5)
+lines, "ADDRESS<tab>NAME", one for each fixed IPv4 address, under
+the name dhcpd gives the host in option host-name.
+
+netboot: write the hosts that netboot, one line each:
+"NAME<tab>MAC<tab>ADDRESS<tab>FILE<tab>SERVER", with "-" for an
+address or boot server that a host does not have.
+
+Hosts left out are listed on standard error.  If the file has
+problems, nothing is written.
+
+  -f file  read file instead of /etc/dhcpd.conf
+  -h       show this help

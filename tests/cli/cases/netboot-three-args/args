@@ -1,0 +1,1 @@
+netboot -f input.conf pxe a b
