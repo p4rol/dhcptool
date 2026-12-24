@@ -142,8 +142,9 @@ The program goes in `/usr/local/bin` and the manual in `/usr/local/man`.
 The completions for the fish shell go in
 `/usr/local/share/fish/vendor_completions.d`. With them, Tab in fish completes
 the commands, the options and the names of hosts, also after `doas`.
-dhcptool is plain C11, and its makefile works with BSD make and GNU make. On
-OpenBSD, each command uses `pledge(2)` to keep only the rights it needs.
+dhcptool is plain C11, and its makefile works with BSD make and GNU make. It
+is tested on OpenBSD 8.0. On OpenBSD, each command uses `pledge(2)` to keep
+only the rights it needs.
 
 ## Development
 
@@ -159,6 +160,11 @@ read. [CHANGELOG.md](CHANGELOG.md) lists the changes in each release.
 
 dhcptool replaces two older programs. `confparser` became
 `dhcptool hosts`, and `dhcpparser` became `dhcptool leases`.
+
+## Bugs
+
+Report bugs in [GitHub Issues](https://github.com/p4rol/dhcptool/issues).
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Licence
 
