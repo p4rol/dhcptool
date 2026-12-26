@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="319" viewBox="0 0 800 319" role="img">
+<title>dhcptool&#160;check,&#160;hosts&#160;and&#160;subnets&#160;on&#160;a&#160;made-up&#160;dhcpd.conf</title>
+<rect width="800" height="319" rx="8" fill="#1f2328"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14" fill="#e6edf3">
+<text x="20" y="52"><tspan fill="#7ee787">$</tspan><tspan font-weight="bold">&#160;dhcptool&#160;check&#160;-f&#160;dhcpd.conf&#160;-l&#160;dhcpd.leases</tspan></text>
+<text x="20" y="71">dhcpd.conf:24:&#160;host&#160;printer:&#160;fixed-address&#160;192.168.10.5&#160;is&#160;also&#160;that&#160;of&#160;host&#160;nas&#160;(line&#160;16)</text>
+<text x="20" y="90">6&#160;hosts,&#160;1&#160;subnet,&#160;2&#160;active&#160;leases:&#160;1&#160;problem&#160;found</text>
+<text x="20" y="109"><tspan fill="#7ee787">$</tspan><tspan font-weight="bold">&#160;dhcptool&#160;hosts&#160;-f&#160;dhcpd.conf</tspan></text>
+<text x="20" y="128">Hostname&#160;&#160;IP&#160;address&#160;&#160;&#160;&#160;&#160;MAC&#160;address</text>
+<text x="20" y="147">laptop&#160;&#160;&#160;&#160;192.168.10.20&#160;&#160;00:00:5e:00:53:20</text>
+<text x="20" y="166">mini-1&#160;&#160;&#160;&#160;192.168.10.4&#160;&#160;&#160;00:00:5e:00:53:01</text>
+<text x="20" y="185">nas&#160;&#160;&#160;&#160;&#160;&#160;&#160;192.168.10.5&#160;&#160;&#160;00:00:5e:00:53:05</text>
+<text x="20" y="204">pi&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;192.168.10.2&#160;&#160;&#160;00:00:5e:00:53:06</text>
+<text x="20" y="223">pixel-01&#160;&#160;192.168.10.9&#160;&#160;&#160;00:00:5e:00:53:94</text>
+<text x="20" y="242">printer&#160;&#160;&#160;192.168.10.5&#160;&#160;&#160;00:00:5e:00:53:10</text>
+<text x="20" y="261"><tspan fill="#7ee787">$</tspan><tspan font-weight="bold">&#160;dhcptool&#160;subnets&#160;-f&#160;dhcpd.conf&#160;-l&#160;dhcpd.leases</tspan></text>
+<text x="20" y="280">Subnet&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Size&#160;&#160;Fixed&#160;&#160;Range&#160;&#160;Leased&#160;&#160;Free&#160;&#160;Used&#160;&#160;Unused</text>
+<text x="20" y="299">192.168.10.0/24&#160;&#160;&#160;254&#160;&#160;&#160;&#160;&#160;&#160;5&#160;&#160;&#160;&#160;101&#160;&#160;&#160;&#160;&#160;&#160;&#160;2&#160;&#160;&#160;&#160;99&#160;&#160;&#160;&#160;1%&#160;&#160;&#160;&#160;&#160;148</text>
+</g>
+</svg>

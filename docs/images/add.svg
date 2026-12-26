@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="953" height="642" viewBox="0 0 953 642" role="img">
+<title>dhcptool&#160;add&#160;-L&#160;adds&#160;a&#160;host&#160;from&#160;the&#160;lease&#160;of&#160;a&#160;client</title>
+<rect width="953" height="642" rx="8" fill="#1f2328"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14" fill="#e6edf3">
+<text x="20" y="52"><tspan fill="#7ee787">$</tspan><tspan font-weight="bold">&#160;dhcptool&#160;add&#160;-L&#160;-f&#160;dhcpd.conf&#160;-l&#160;dhcpd.leases</tspan></text>
+<text x="20" y="71">Active&#160;leases&#160;of&#160;clients&#160;without&#160;a&#160;host:</text>
+<text x="20" y="109">&#160;&#160;&#160;&#160;1&#160;&#160;192.168.10.104&#160;&#160;&#160;3c:22:fb:12:34:56&#160;&#160;until&#160;2026-12-26&#160;15:51:16&#160;UTC&#160;&#160;Kitchen&#160;iPad</text>
+<text x="20" y="128">&#160;&#160;&#160;&#160;2&#160;&#160;192.168.10.105&#160;&#160;&#160;02:00:00:00:00:05&#160;&#160;until&#160;2026-12-26&#160;16:51:16&#160;UTC&#160;&#160;visitor</text>
+<text x="20" y="166">Which&#160;lease,&#160;1&#160;to&#160;2:&#160;1</text>
+<text x="20" y="185">Host&#160;name&#160;[kitchen-ipad]:&#160;</text>
+<text x="20" y="204">IP&#160;address&#160;[192.168.10.3]:&#160;</text>
+<text x="20" y="223">Name&#160;the&#160;client&#160;is&#160;told&#160;(option&#160;host-name;&#160;-&#160;for&#160;none)&#160;[kitchen-ipad]:&#160;</text>
+<text x="20" y="242">NTP&#160;servers&#160;for&#160;this&#160;host&#160;only&#160;(option&#160;ntp-servers;&#160;the&#160;file&#160;gives&#160;its&#160;own)&#160;[use&#160;the&#160;file's:&#160;192.168.10.1]:&#160;</text>
+<text x="20" y="280">It&#160;goes&#160;in&#160;subnet&#160;192.168.10.0/24&#160;(line&#160;4),</text>
+<text x="20" y="299">after&#160;host&#160;laptop&#160;(line&#160;28),&#160;at&#160;line&#160;32:</text>
+<text x="20" y="337">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;host&#160;kitchen-ipad&#160;{</text>
+<text x="20" y="356">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hardware&#160;ethernet&#160;3c:22:fb:12:34:56;</text>
+<text x="20" y="375">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fixed-address&#160;192.168.10.3;</text>
+<text x="20" y="394">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;option&#160;host-name&#160;"kitchen-ipad";</text>
+<text x="20" y="413">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;}</text>
+<text x="20" y="451">Add&#160;it&#160;to&#160;dhcpd.conf?&#160;[y/N]:&#160;y</text>
+<text x="20" y="489">Added&#160;host&#160;kitchen-ipad&#160;(3c:22:fb:12:34:56)&#160;to&#160;dhcpd.conf.</text>
+<text x="20" y="508">The&#160;previous&#160;version&#160;is&#160;dhcpd.conf.2026-12-26-055128.bak.</text>
+<text x="20" y="546">It&#160;keeps&#160;192.168.10.104&#160;until&#160;it&#160;renews&#160;its&#160;lease&#160;or&#160;reconnects;</text>
+<text x="20" y="565">then&#160;it&#160;gets&#160;192.168.10.3.</text>
+<text x="20" y="603">dhcpd&#160;reads&#160;/etc/dhcpd.conf,&#160;not&#160;dhcpd.conf,</text>
+<text x="20" y="622">so&#160;it&#160;was&#160;not&#160;restarted.</text>
+</g>
+</svg>

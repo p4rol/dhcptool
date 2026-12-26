@@ -9,6 +9,10 @@ A command that changes the file keeps the old one as
 `dhcpd.conf.YYYY-MM-DD-HHMMSS.bak`. dhcptool never deletes these backups.
 The manual, `dhcptool(1)`, gives every option and rule.
 
+![dhcptool check, hosts and subnets on a made-up dhcpd.conf](docs/images/overview.svg)
+
+![dhcptool add -L adds a host from the lease of a client](docs/images/add.svg)
+
 ## Commands
 
 | Command        | What it does                                                         | Changes the file |

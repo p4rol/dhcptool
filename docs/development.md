@@ -107,6 +107,14 @@ New fuzz inputs go to `fuzz/work/` (not committed). Copy any that find a bug
 into `fuzz/corpus/` (lease files) or `fuzz/conf-corpus/` (dhcpd.conf files)
 along with the fix, so `make test` replays them.
 
+## Screenshots
+
+`docs/images/screenshots.sh` makes the two screenshots in the README. It
+runs `./dhcptool` in a tmux pane on made-up files in a temporary directory,
+and writes what the pane shows as SVG. The files of the machine are never
+read. Run it on OpenBSD after `make`, from the top directory. Run it again
+when the output of `check`, `hosts`, `subnets` or `add` changes.
+
 ## How a command is written
 
 The longer commands, such as `src/cmd_add.c`, read their options into a
